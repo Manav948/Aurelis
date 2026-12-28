@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useGSAPContext } from '@/hooks/useGSAPContext';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap } from '@/lib/gsap';
@@ -12,8 +12,20 @@ const FEATURES = [
   ['03', 'All-day listening', 'Up to 40 hours of battery life.'],
 ] as const;
 
+const HEADING_WORDS = [
+  { text: 'Powerful', outline: false, breakAfter: false },
+  { text: 'sound.', outline: false, breakAfter: true },
+  { text: 'Anywhere.', outline: true, breakAfter: false },
+] as const;
+
+const DESCRIPTION_WORDS =
+  'From your first track of the morning to the last train home, hear every layer exactly as it was meant to be heard.'.split(
+    ' '
+  );
+
 export default function Features() {
   const sectionRef = useRef<HTMLElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const expandWrapRef = useRef<HTMLDivElement>(null);
   const expandFrameRef = useRef<HTMLDivElement>(null);
   const expandImageRef = useRef<HTMLImageElement>(null);
@@ -29,31 +41,73 @@ export default function Features() {
     if (!frame || !image || !triggerWrap) return;
 
     if (prefersReducedMotion) {
+      gsap.set('.feature-word-heading, .feature-word-desc, .feature-reveal', {
+        opacity: 1,
+        y: 0,
+        yPercent: 0,
+      });
       gsap.set(frame, { clipPath: 'inset(0% 0% 0% 0% round 24px)' });
       gsap.set(image, { scale: 1 });
       if (overlay) gsap.set(overlay, { opacity: 1, y: 0 });
       return;
     }
 
-    // Subtle entrance for editorial copy & feature rows
+    // 1. Word-by-word masked reveal for the headline
     gsap.fromTo(
-      '.feature-reveal',
-      { opacity: 0, y: 24 },
+      '.feature-word-heading',
+      { yPercent: 112, opacity: 0 },
       {
+        yPercent: 0,
         opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.1,
+        duration: 0.78,
+        stagger: 0.14,
         ease: 'power3.out',
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
+          trigger: copyRef.current,
+          start: 'top 80%',
           once: true,
         },
       }
     );
 
-    // Scroll-expand animation on the AirPods showcase frame
+    // 2. Scroll-scrubbed word-by-word highlight reveal for description
+    gsap.fromTo(
+      '.feature-word-desc',
+      { opacity: 0.18, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        stagger: 0.06,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.feature-desc-wrap',
+          start: 'top 84%',
+          end: 'bottom 52%',
+          scrub: 0.6,
+        },
+      }
+    );
+
+    // 3. Staggered entrance for the CTA link & numbered feature rows
+    gsap.fromTo(
+      '.feature-reveal',
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 76%',
+          once: true,
+        },
+      }
+    );
+
+    // 4. Scroll-expand animation on the AirPods showcase frame
     const expandTl = gsap.timeline({
       scrollTrigger: {
         trigger: triggerWrap,
@@ -77,12 +131,7 @@ export default function Features() {
         },
         0
       )
-      .fromTo(
-        image,
-        { scale: 1.14 },
-        { scale: 1, ease: 'none' },
-        0
-      );
+      .fromTo(image, { scale: 1.14 }, { scale: 1, ease: 'none' }, 0);
 
     if (overlay) {
       expandTl.fromTo(
@@ -103,21 +152,44 @@ export default function Features() {
     >
       {/* Top editorial text row — preserving the original typography & copy style */}
       <div className="grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-end gap-[clamp(36px,6vw,96px)] max-[900px]:grid-cols-1 max-[900px]:items-start max-[900px]:gap-10">
-        <div>
+        <div ref={copyRef}>
+          <p className="feature-reveal mb-7 flex items-center gap-2.5 font-mono text-[9px] font-medium uppercase leading-[1.5] tracking-[0.16em] text-[#77796f]">
+            <span className="size-1.5 shrink-0 rounded-full bg-[#a5b36b]" aria-hidden="true" />
+            THE DETAILS MAKE THE DIFFERENCE
+          </p>
+
           <h2
             id="features-heading"
-            className="feature-reveal m-0 text-[clamp(3rem,6.5vw,6.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.075em] text-[#171812]"
+            className="m-0 text-[clamp(3rem,6.5vw,6.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.075em] text-[#171812]"
           >
-            Powerful sound.
-            <br />
-            <em className="not-italic text-transparent [-webkit-text-stroke:1px_#74766b]">
-              Anywhere.
-            </em>
+            {HEADING_WORDS.map(({ text, outline, breakAfter }) => (
+              <span key={text}>
+                <span className="mr-[0.18em] inline-block overflow-hidden pb-[0.06em] align-bottom">
+                  <span
+                    className={`feature-word-heading inline-block will-change-transform ${outline
+                      ? 'not-italic text-transparent [-webkit-text-stroke:1px_#74766b]'
+                      : ''
+                      }`}
+                  >
+                    {text}
+                  </span>
+                </span>
+                {breakAfter && <br />}
+              </span>
+            ))}
           </h2>
-          <p className="feature-reveal mt-7 mb-0 max-w-[400px] text-sm leading-[1.85] text-[#6d6f66]">
-            From your first track of the morning to the last train home, hear every layer exactly
-            as it was meant to be heard.
+
+          <p className="feature-desc-wrap mt-7 mb-0 max-w-[400px] text-sm leading-[1.85] text-[#45473f]">
+            {DESCRIPTION_WORDS.map((word, index) => (
+              <span
+                key={`${word}-${index}`}
+                className="feature-word-desc mr-[0.28em] inline-block will-change-[transform,opacity]"
+              >
+                {word}
+              </span>
+            ))}
           </p>
+
           <a
             href="#collections"
             className="feature-reveal mt-[27px] inline-flex items-center gap-4 border-b border-[#aeb09f] pb-[9px] text-[11px] font-semibold text-[#24251f] no-underline transition-[gap] duration-200 hover:gap-[23px] motion-reduce:transition-none"
@@ -149,10 +221,7 @@ export default function Features() {
       </div>
 
       {/* Creative Scroll-Expand AirPods visual stage */}
-      <div
-        ref={expandWrapRef}
-        className="relative mt-[clamp(44px,6vw,78px)] w-full"
-      >
+      <div ref={expandWrapRef} className="relative mt-[clamp(44px,6vw,78px)] w-full">
         <div
           ref={expandFrameRef}
           className="relative mx-auto h-[clamp(340px,54vw,660px)] w-full overflow-hidden rounded-[20px] bg-[#c9cbc8] shadow-[0_24px_60px_rgba(24,25,21,0.08)] will-change-[clip-path,transform]"
@@ -171,7 +240,7 @@ export default function Features() {
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,20,16,0.06)_0%,rgba(18,20,16,0)_38%,rgba(18,20,16,0.34)_100%)]"
           />
 
-          {/* Floating audio lab controls & specs */}
+          {/* Floating audio lab specs */}
           <div
             ref={overlayRef}
             className="pointer-events-none absolute inset-0 flex flex-col justify-between p-[clamp(20px,3vw,38px)]"
@@ -183,14 +252,10 @@ export default function Features() {
               </span>
             </div>
 
-            <div className="flex items-end justify-between gap-4 max-[520px]:flex-col max-[520px]:items-start">
-
-              <div className="grid gap-1 text-right text-white max-[520px]:text-left">
-
-                <span className="font-mono text-[8px] tracking-[0.14em] text-white/85 uppercase">
-                  HIGH-RESOLUTION AUDIO
-                </span>
-              </div>
+            <div className="flex items-end justify-end gap-4 max-[520px]:justify-start">
+              <span className="font-mono text-[8px] tracking-[0.14em] text-white/85 uppercase">
+                HIGH-RESOLUTION AUDIO
+              </span>
             </div>
           </div>
         </div>
@@ -198,4 +263,3 @@ export default function Features() {
     </section>
   );
 }
-

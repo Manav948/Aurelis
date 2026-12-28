@@ -1,10 +1,4 @@
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
-
-const products = [
-  { name: 'Studio One', category: 'Wireless headphones', price: '$249', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=90', tone: 'warm' },
-  { name: 'Air Buds Pro', category: 'True wireless audio', price: '$179', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=90', tone: 'cool' },
-  { name: 'Studio Max', category: 'Over-ear headphones', price: '$329', image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=90', tone: 'light' },
-];
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const journal = [
   { date: 'FIELD NOTES · 04.18.26', title: 'The art of hearing more', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=85' },
@@ -29,39 +23,6 @@ function SectionKicker({ children }: { children: React.ReactNode }) {
 export function HomepageSections() {
   return (
     <>
-      <section id="collections" className={'scroll-mt-[100px] bg-[#e8e9e3] ' + sectionPadding}>
-        <div className="mb-[42px] flex items-end justify-between gap-7 max-[640px]:mb-7 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2.5">
-          <div>
-            <SectionKicker>CURATED FOR YOUR EVERYDAY</SectionKicker>
-            <h2 className={headingClass + ' text-[clamp(2.7rem,5.5vw,5.6rem)]'}>Elite tech <em className={outlineClass + ' not-italic'}>collection</em></h2>
-          </div>
-          <a className={linkClass + ' mb-[5px] shrink-0 max-[640px]:mt-3'} href="#shop">View all products <ArrowRight size={16} /></a>
-        </div>
-        <div id="shop" className="grid grid-cols-3 gap-4 max-[640px]:grid-cols-1 max-[640px]:gap-[30px]">
-          {products.map((product, index) => (
-            <article className="group min-w-0" key={product.name}>
-              <div className={'relative grid h-[clamp(270px,34vw,490px)] place-items-center overflow-hidden ' + (product.tone === 'warm' ? 'bg-[#e2e0d8]' : product.tone === 'cool' ? 'bg-[#d9dbd7]' : 'bg-[#f4f4f0]')}>
-                <span className="absolute top-[18px] left-[18px] z-[1] font-mono text-[8px] tracking-[0.12em] text-[#77796f]">0{index + 1} / RESONEX</span>
-                <button className="absolute top-3 right-3 z-[2] grid size-[34px] place-items-center rounded-full border border-[#c9cac1] bg-transparent text-[#262720] transition-colors duration-200 hover:bg-[#20211c] hover:text-[#f4f4f0]" type="button" aria-label={'Add ' + product.name + ' to bag'}>
-                  <Plus size={18} />
-                </button>
-                <img className="h-[82%] w-[90%] object-contain [mix-blend-mode:multiply] transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:rotate-[-2deg] group-hover:scale-[1.07] max-[640px]:h-[360px] motion-reduce:transition-none" src={product.image} alt={product.name} loading="lazy" />
-                <span className="absolute bottom-[15px] left-4 flex translate-y-[5px] items-center gap-2 font-mono text-[8px] tracking-[0.1em] text-[#66685e] opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 max-[640px]:translate-y-0 max-[640px]:opacity-100 motion-reduce:transition-none">
-                  DISCOVER PRODUCT <ArrowUpRight size={13} />
-                </span>
-              </div>
-              <div className="flex justify-between gap-3 px-px pt-[17px]">
-                <div>
-                  <h3 className="mb-[6px] text-sm font-semibold">{product.name}</h3>
-                  <p className="m-0 text-[11px] text-[#77796f]">{product.category}</p>
-                </div>
-                <span className="text-xs">{product.price}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section id="about" className="scroll-mt-[100px] grid min-h-[650px] grid-cols-2 bg-[#191a16] text-[#f3f3ed] max-[900px]:min-h-[540px] max-[640px]:grid-cols-1">
         <div className="relative min-h-[520px] overflow-hidden max-[900px]:min-h-[440px] max-[640px]:min-h-[300px]">
           <img className="absolute inset-0 size-full object-cover saturate-[0.55]" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=90" alt="" loading="lazy" />

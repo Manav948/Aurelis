@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import CircularCarousel, { type CircularCarouselItem } from '@/components/CircularCarousel';
+import Collections from '@/components/collections/Collections';
 import Features from '@/components/feature/Features';
 import Hero from '@/components/hero/Hero';
 import { HomepageSections } from '@/components/HomepageSections';
@@ -85,6 +86,7 @@ export default function HomePage() {
         </section>
 
         <Features />
+        <Collections />
         <HomepageSections />
       </main>
     </>
