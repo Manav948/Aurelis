@@ -61,6 +61,29 @@ export default function Hero() {
       },
     });
 
+
+    const headlineLines = gsap.utils.toArray(
+      '.hero-headline__line'
+    );
+
+    gsap.set(headlineLines, {
+      rotationX: 90,
+      transformOrigin: '50% 50%',
+      opacity: 0,
+    });
+
+    timeline.to(
+      headlineLines,
+      {
+        rotationX: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.15,
+        ease: 'power3.out',
+      },
+      0.2
+    );
+
     if (glowRef.current) {
       timeline.to(glowRef.current, { opacity: 1, scale: 1, duration: 1.05 }, 0.1);
     }
@@ -70,7 +93,7 @@ export default function Hero() {
     }
 
     timeline.fromTo(
-      '.hero-stat-card, .hero-description, .hero-cta, .hero-slider-dots',
+      '.hero-description, .hero-cta, .hero-slider-dots',
       { opacity: 0, y: 16 },
       { opacity: 1, y: 0, duration: 0.65, stagger: 0.08 },
       0.52
@@ -191,15 +214,29 @@ export default function Hero() {
 
         <h1 className="m-0 flex flex-col items-start font-['Unbounded','Syne',system-ui,sans-serif] text-[clamp(2rem,2.5vw,4.35rem)] font-black uppercase leading-[1.12] tracking-[-0.02em] text-[#090b0a] max-[960px]:items-center max-[960px]:text-[clamp(2.1rem,7vw,3.35rem)] max-[430px]:text-[clamp(1.8rem,8.6vw,2.35rem)]">
 
-          <span className="hero-headline__line block">THE FUTURE</span>
-          <span className="hero-headline__line block">OF SOUNDS</span>
+          <span className="hero-headline__line block">THE</span>
+          <span className="hero-headline__line block">FUTURE</span>
+          <span className="hero-headline__line block">OF</span>
+          <span className="hero-headline__line block">SOUNDS</span>
 
         </h1>
 
 
         <p className="hero-description m-0 max-w-[330px] text-[clamp(14px,1.08vw,16px)] font-normal leading-[1.45] text-[#111613]">
-          From focused work sessions to late-night music moments, our headphones adapt to your
-          lifestyle
+          <span className='hero-description'>From </span>
+          <span className='hero-description'>focused </span>
+          <span className='hero-description'>work </span>
+          <span className='hero-description'>sessions </span>
+          <span className='hero-description'>to </span>
+          <span className='hero-description'>late-night </span>
+          <span className='hero-description'>music </span>
+          <span className='hero-description'>moments, </span>
+          <span className='hero-description'>our </span>
+          <span className='hero-description'>headphones </span>
+          <span className='hero-description'>adapt </span>
+          <span className='hero-description'>to </span>
+          <span className='hero-description'>your </span>
+          <span className='hero-description'>lifestyle</span>
         </p>
       </div>
 

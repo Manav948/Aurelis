@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Play, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 
 const products = [
   { name: 'Studio One', category: 'Wireless headphones', price: '$249', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=90', tone: 'warm' },
@@ -29,46 +29,6 @@ function SectionKicker({ children }: { children: React.ReactNode }) {
 export function HomepageSections() {
   return (
     <>
-      <section id="features" className={'scroll-mt-[100px] grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[clamp(40px,8vw,130px)] bg-[#f4f4f0] ' + sectionPadding + ' max-[900px]:grid-cols-1 max-[900px]:gap-[42px]'}>
-        <div>
-          <SectionKicker>THE DETAILS MAKE THE DIFFERENCE</SectionKicker>
-          <h2 className={headingClass}>Powerful sound.<br /><em className={outlineClass + ' not-italic'}>Anywhere.</em></h2>
-          <p className="mt-7 mb-7 max-w-[390px] text-sm leading-[1.85] text-[#6d6f66]">
-            From your first track of the morning to the last train home, hear every layer exactly as it was meant to be heard.
-          </p>
-          <ul className="m-0 list-none border-t border-[#d8d9d1] p-0">
-            {[
-              ['01', 'Adaptive noise control', 'Your world, on your terms.'],
-              ['02', 'Balanced by design', 'Rich detail. Natural clarity.'],
-              ['03', 'All-day listening', 'Up to 40 hours of battery life.'],
-            ].map(([number, title, detail]) => (
-              <li className="grid grid-cols-[32px_1fr_18px] items-center gap-[14px] border-b border-[#d8d9d1] py-[17px]" key={number}>
-                <span className="font-mono text-[10px] text-[#929488]">{number}</span>
-                <div className="grid gap-[5px]">
-                  <strong className="text-xs font-semibold">{title}</strong>
-                  <small className="text-[11px] text-[#85877c]">{detail}</small>
-                </div>
-                <ArrowUpRight size={17} className="text-[#77796f]" aria-hidden="true" />
-              </li>
-            ))}
-          </ul>
-          <a className={linkClass} href="#collections">Explore the technology <ArrowRight size={16} /></a>
-        </div>
-
-        <div className="relative grid min-h-[560px] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_52%_42%,#e0e0d9,#c6c7bf_52%,#e9e9e3_80%)] max-[900px]:min-h-[450px] max-[640px]:min-h-[340px]">
-          <div className="absolute aspect-square w-3/4 rounded-full border border-[rgba(40,42,34,0.12)]" aria-hidden="true" />
-          <img className="relative z-[1] h-[520px] w-[95%] object-contain [mix-blend-mode:multiply] transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:rotate-[-2deg] hover:scale-[1.045] max-[900px]:h-[420px] max-[640px]:h-[330px] motion-reduce:transition-none" src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1300&q=90" alt="Minimal wireless earbuds and charging case" loading="lazy" />
-          <div className="absolute top-6 right-6 z-[2] grid size-12 place-items-center rounded-full border border-[rgba(24,25,21,0.25)] text-[#24251f]">
-            <Play size={16} fill="currentColor" aria-hidden="true" />
-          </div>
-          <span className="absolute bottom-6 left-[26px] font-mono text-[8px] tracking-[0.15em] text-[#6e7065]">RESONEX AUDIO LAB · 001</span>
-          <div className="absolute right-[25px] bottom-[22px] grid gap-[5px] text-right">
-            <strong className="text-[19px] tracking-[-0.04em]">24 bit</strong>
-            <span className="font-mono text-[7px] tracking-[0.1em] text-[#6e7065]">HIGH-RESOLUTION AUDIO</span>
-          </div>
-        </div>
-      </section>
-
       <section id="collections" className={'scroll-mt-[100px] bg-[#e8e9e3] ' + sectionPadding}>
         <div className="mb-[42px] flex items-end justify-between gap-7 max-[640px]:mb-7 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2.5">
           <div>
