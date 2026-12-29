@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import About from '@/components/about/About';
 import CircularCarousel, { type CircularCarouselItem } from '@/components/CircularCarousel';
 import Collections from '@/components/collections/Collections';
 import Features from '@/components/feature/Features';
@@ -87,6 +88,7 @@ export default function HomePage() {
 
         <Features />
         <Collections />
+        <About />
         <HomepageSections />
       </main>
     </>

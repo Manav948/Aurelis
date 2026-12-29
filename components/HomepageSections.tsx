@@ -23,20 +23,6 @@ function SectionKicker({ children }: { children: React.ReactNode }) {
 export function HomepageSections() {
   return (
     <>
-      <section id="about" className="scroll-mt-[100px] grid min-h-[650px] grid-cols-2 bg-[#191a16] text-[#f3f3ed] max-[900px]:min-h-[540px] max-[640px]:grid-cols-1">
-        <div className="relative min-h-[520px] overflow-hidden max-[900px]:min-h-[440px] max-[640px]:min-h-[300px]">
-          <img className="absolute inset-0 size-full object-cover saturate-[0.55]" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=90" alt="" loading="lazy" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,18,15,0.05),rgba(17,18,15,0.18))]" />
-        </div>
-        <div className="flex flex-col items-start justify-center p-[clamp(44px,8vw,125px)] max-[900px]:p-11 max-[640px]:px-6 max-[640px]:py-[60px]">
-          <SectionKicker>OUR PHILOSOPHY</SectionKicker>
-          <h2 className={headingClass + ' text-[clamp(3.2rem,6vw,6.2rem)]'}>Less noise.<br /><em className={outlineClass + ' not-italic [-webkit-text-stroke-color:#999b8c]'}>More meaning.</em></h2>
-          <p className="mt-[30px] mb-0 max-w-[400px] text-[13px] leading-[1.9] text-[#b5b6ab]">We believe the best technology doesn&apos;t ask for your attention. It gives it back. Thoughtful materials, considered form, and sound that lets you feel more of what matters.</p>
-          <a className={linkClass + ' mt-8 border-[#5e6055] text-[#f3f3ed]'} href="#journal">The Resonex point of view <ArrowRight size={16} /></a>
-          <span className="mt-[70px] font-mono text-[8px] tracking-[0.15em] text-[#85877a] max-[640px]:mt-[42px]">DESIGNED FOR THE WAY YOU LISTEN.</span>
-        </div>
-      </section>
-
       <section className="scroll-mt-[100px] bg-[#f4f4f0] px-6 py-[clamp(80px,11vw,160px)] text-center max-[640px]:px-5 max-[640px]:py-20">
         <SectionKicker>LISTENERS, NOT JUST USERS</SectionKicker>
         <div className="h-[72px] font-serif text-[100px] leading-[0.9] text-[#c0c7a0]">“</div>
