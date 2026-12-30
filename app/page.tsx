@@ -8,6 +8,7 @@ import Features from '@/components/feature/Features';
 import Hero from '@/components/hero/Hero';
 import { HomepageSections } from '@/components/HomepageSections';
 import Navbar from '@/components/navbar/Navbar';
+import Testimonial from '@/components/testimonial/Testimonial';
 
 const CAROUSEL_ITEMS: CircularCarouselItem[] = [
   { src: '/image1.png', alt: 'Resonex Sage Mint headphones', title: 'Sage Mint', subtitle: 'On-Ear Wireless' },
@@ -89,6 +90,7 @@ export default function HomePage() {
         <Features />
         <Collections />
         <About />
+        <Testimonial />
         <HomepageSections />
       </main>
     </>

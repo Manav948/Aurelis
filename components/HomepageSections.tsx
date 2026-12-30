@@ -1,66 +1,8 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-
-const journal = [
-  { date: 'FIELD NOTES · 04.18.26', title: 'The art of hearing more', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=85' },
-  { date: 'DESIGN JOURNAL · 03.29.26', title: 'Made for the in-between', image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85' },
-];
-
-const sectionPadding = 'px-[max(32px,calc((100vw_-_1360px)/2))] py-[clamp(72px,9vw,138px)] max-[640px]:px-5 max-[640px]:py-[70px]';
-const kickerClass = 'mb-7 flex items-center gap-2.5 font-mono text-[9px] font-medium leading-[1.5] tracking-[0.16em] text-[#77796f] uppercase';
-const headingClass = 'm-0 text-[clamp(3rem,6.5vw,6.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.075em]';
-const outlineClass = 'text-transparent [-webkit-text-stroke:1px_#74766b]';
-const linkClass = 'mt-[27px] inline-flex items-center gap-4 border-b border-[#aeb09f] pb-[9px] text-[11px] font-semibold text-[#24251f] no-underline transition-[gap] duration-200 hover:gap-[23px] motion-reduce:transition-none';
-
-function SectionKicker({ children }: { children: React.ReactNode }) {
-  return (
-    <p className={kickerClass}>
-      <span className="size-1.5 shrink-0 rounded-full bg-[#a5b36b]" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
+import { ArrowRight } from 'lucide-react';
 
 export function HomepageSections() {
   return (
     <>
-      <section className="scroll-mt-[100px] bg-[#f4f4f0] px-6 py-[clamp(80px,11vw,160px)] text-center max-[640px]:px-5 max-[640px]:py-20">
-        <SectionKicker>LISTENERS, NOT JUST USERS</SectionKicker>
-        <div className="h-[72px] font-serif text-[100px] leading-[0.9] text-[#c0c7a0]">“</div>
-        <blockquote className="mx-auto my-5 mb-9 max-w-[960px] text-[clamp(2.2rem,5vw,5.4rem)] font-semibold uppercase leading-[1.02] tracking-[-0.065em] max-[640px]:text-[clamp(2rem,9vw,3.7rem)]">
-          It feels like hearing my favorite album <em className={outlineClass + ' not-italic [-webkit-text-stroke-color:#989a8e]'}>for the first time again.</em>
-        </blockquote>
-        <div className="flex items-center justify-center gap-3 text-left">
-          <span className="grid size-[38px] place-items-center rounded-full bg-[#d9ddc7] font-mono text-[10px]">AM</span>
-          <div className="grid gap-1">
-            <strong className="text-[11px]">Alex Morgan</strong>
-            <span className="text-[10px] text-[#77796f]">Independent music producer</span>
-          </div>
-          <div className="ml-6 text-[11px] tracking-[0.15em] text-[#8b9858]">★★★★★</div>
-        </div>
-      </section>
-
-      <section id="journal" className={'scroll-mt-[100px] bg-[#e8e9e3] ' + sectionPadding}>
-        <div className="mb-[42px] flex items-end justify-between gap-7 max-[640px]:mb-7 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2.5">
-          <div>
-            <SectionKicker>STORIES FROM OUR WORLD</SectionKicker>
-            <h2 className={headingClass + ' text-[clamp(2.7rem,5.5vw,5.6rem)]'}>In good <em className={outlineClass + ' not-italic'}>company.</em></h2>
-          </div>
-          <a className={linkClass + ' mb-[5px] shrink-0 max-[640px]:mt-3'} href="#journal">Visit the journal <ArrowRight size={16} /></a>
-        </div>
-        <div className="grid grid-cols-2 gap-[22px] max-[640px]:grid-cols-1 max-[640px]:gap-8">
-          {journal.map((story, index) => (
-            <a className="group text-[#20211c] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b9858] focus-visible:outline-offset-4" href="#journal" key={story.title}>
-              <div className="relative h-[clamp(230px,31vw,440px)] overflow-hidden bg-[#d4d5cd]">
-                <img className="size-full object-cover saturate-[0.65] transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none" src={story.image} alt="" loading="lazy" />
-                <span className="absolute right-4 bottom-4 flex items-center gap-3 font-mono text-[9px] text-[#f4f4f0]">0{index + 1} <ArrowUpRight size={15} /></span>
-              </div>
-              <p className="mt-[18px] mb-2 font-mono text-[8px] tracking-[0.12em] text-[#77796f]">{story.date}</p>
-              <h3 className="m-0 text-[clamp(1.5rem,2.7vw,2.7rem)] font-semibold tracking-[-0.055em]">{story.title}</h3>
-            </a>
-          ))}
-        </div>
-      </section>
-
       <footer id="contact" className="scroll-mt-[100px] bg-[#181915] px-[max(32px,calc((100vw_-_1360px)/2))] pt-[72px] pb-6 text-[#f0f0e9] max-[640px]:px-[22px] max-[640px]:pt-14 max-[640px]:pb-[22px]">
         <div className="grid grid-cols-2 gap-[50px] pb-[70px] max-[640px]:grid-cols-1 max-[640px]:gap-11 max-[640px]:pb-11">
           <div>
