@@ -70,29 +70,29 @@ export default function Testimonial() {
       return;
     }
 
-    // Floating parallax on the giant opening quotation mark
+    // Opening quotation mark entrance (plays once when reached)
     gsap.fromTo(
       '.testimonial-mark',
-      { opacity: 0, scale: 0.65, y: 24 },
+      { opacity: 0, scale: 0.65, y: 20 },
       {
         opacity: 1,
         scale: 1,
-        y: -14,
-        ease: 'none',
+        y: 0,
+        duration: 0.75,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: quoteSectionRef.current,
-          start: 'top 85%',
-          end: 'center 42%',
-          scrub: 0.7,
+          start: 'top 82%',
+          once: true,
         },
       }
     );
 
-    // Unique 3D blur-to-sharp perspective flip per word, scrubbed by scroll
+    // Unique 3D blur-to-sharp perspective flip per word (plays once when reached)
     gsap.fromTo(
       '.testimonial-word',
       {
-        opacity: 0.1,
+        opacity: 0,
         rotateX: -68,
         scale: 0.88,
         filter: 'blur(8px)',
@@ -103,14 +103,13 @@ export default function Testimonial() {
         rotateX: 0,
         scale: 1,
         filter: 'blur(0px)',
-        duration: 0.55,
-        stagger: 0.09,
-        ease: 'power2.out',
+        duration: 0.68,
+        stagger: 0.065,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: quoteRef.current,
           start: 'top 82%',
-          end: 'bottom 52%',
-          scrub: 0.65,
+          once: true,
         },
       }
     );
@@ -241,36 +240,13 @@ export default function Testimonial() {
           {QUOTE_WORDS.map(({ text, outline }, index) => (
             <span
               key={`${text}-${index}`}
-              className={`testimonial-word mr-[0.22em] inline-block will-change-[transform,opacity,filter] ${
-                outline ? 'text-transparent [-webkit-text-stroke:1px_#989a8e]' : ''
-              }`}
+              className={`testimonial-word mr-[0.22em] inline-block will-change-[transform,opacity,filter] ${outline ? 'text-transparent [-webkit-text-stroke:1px_#989a8e]' : ''
+                }`}
             >
               {text}
             </span>
           ))}
         </blockquote>
-
-        <div className="testimonial-meta flex items-center justify-center gap-3.5 text-left max-[480px]:flex-col max-[480px]:text-center">
-          <span className="grid size-[42px] place-items-center rounded-full bg-[#d9ddc7] font-mono text-[10px] font-semibold tracking-[0.06em] text-[#24251f]">
-            AM
-          </span>
-          <div className="grid gap-1">
-            <strong className="text-[12px] font-semibold tracking-[-0.01em] text-[#171812]">
-              Alex Morgan
-            </strong>
-            <span className="text-[11px] text-[#77796f]">Independent music producer</span>
-          </div>
-          <div
-            className="ml-6 inline-flex items-center gap-0.5 text-[12px] text-[#8b9858] max-[480px]:ml-0 max-[480px]:mt-1"
-            aria-label="5 out of 5 stars"
-          >
-            {Array.from({ length: 5 }).map((_, index) => (
-              <span key={index} className="testimonial-star inline-block">
-                &#9733;
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Journal Section */}
@@ -296,11 +272,10 @@ export default function Testimonial() {
                   className="mr-[0.16em] inline-block overflow-hidden pb-[0.06em] align-bottom"
                 >
                   <span
-                    className={`journal-word inline-block will-change-transform ${
-                      outline
+                    className={`journal-word inline-block will-change-transform ${outline
                         ? 'not-italic text-transparent [-webkit-text-stroke:1px_#74766b]'
                         : ''
-                    }`}
+                      }`}
                   >
                     {text}
                   </span>
