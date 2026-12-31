@@ -34,7 +34,7 @@ const JOURNAL_STORIES = [
     excerpt: 'Inside our anechoic chamber and how silence shapes every frequency we tune.',
     readTime: '4 MIN READ',
     image:
-      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=85',
   },
   {
     date: 'DESIGN JOURNAL · 03.29.26',
@@ -42,7 +42,7 @@ const JOURNAL_STORIES = [
     excerpt: 'Designing quiet companions for commutes, late-night desks, and open air.',
     readTime: '5 MIN READ',
     image:
-      'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=85',
   },
 ] as const;
 
