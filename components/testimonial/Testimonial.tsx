@@ -29,18 +29,16 @@ const JOURNAL_HEADING_WORDS = [
 
 const JOURNAL_STORIES = [
   {
-    date: 'FIELD NOTES · 04.18.26',
+
     title: 'The art of hearing more',
     excerpt: 'Inside our anechoic chamber and how silence shapes every frequency we tune.',
-    readTime: '4 MIN READ',
     image:
       'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=85',
   },
   {
-    date: 'DESIGN JOURNAL · 03.29.26',
+
     title: 'Made for the in-between',
     excerpt: 'Designing quiet companions for commutes, late-night desks, and open air.',
-    readTime: '5 MIN READ',
     image:
       'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=85',
   },
@@ -273,8 +271,8 @@ export default function Testimonial() {
                 >
                   <span
                     className={`journal-word inline-block will-change-transform ${outline
-                        ? 'not-italic text-transparent [-webkit-text-stroke:1px_#74766b]'
-                        : ''
+                      ? 'not-italic text-transparent [-webkit-text-stroke:1px_#74766b]'
+                      : ''
                       }`}
                   >
                     {text}
@@ -316,10 +314,6 @@ export default function Testimonial() {
               </div>
 
               <div className="journal-card-copy pt-5">
-                <div className="mb-2.5 flex items-center justify-between gap-4 font-mono text-[9px] tracking-[0.14em] text-[#77796f] uppercase">
-                  <span>{story.date}</span>
-                  <span>{story.readTime}</span>
-                </div>
                 <h3 className="m-0 text-[clamp(1.55rem,2.6vw,2.55rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[#171812] transition-colors duration-200 group-hover:text-[#4e572f]">
                   {story.title}
                 </h3>

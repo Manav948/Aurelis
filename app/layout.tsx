@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Geist } from "next/font/google";
+import SmoothScroll from '@/components/SmoothScroll';
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
@@ -30,7 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#f7f9f7] font-sans text-[#0d0f0e] antialiased selection:bg-[#b9dfc0] selection:text-[#0d0f0e]">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

@@ -6,9 +6,9 @@ import CircularCarousel, { type CircularCarouselItem } from '@/components/Circul
 import Collections from '@/components/collections/Collections';
 import Features from '@/components/feature/Features';
 import Hero from '@/components/hero/Hero';
-import { HomepageSections } from '@/components/HomepageSections';
 import Navbar from '@/components/navbar/Navbar';
 import Testimonial from '@/components/testimonial/Testimonial';
+import { Footer } from '@/components/footer/Footer';
 
 const CAROUSEL_ITEMS: CircularCarouselItem[] = [
   { src: '/image1.png', alt: 'Resonex Sage Mint headphones', title: 'Sage Mint', subtitle: 'On-Ear Wireless' },
@@ -91,7 +91,7 @@ export default function HomePage() {
         <Collections />
         <About />
         <Testimonial />
-        <HomepageSections />
+        <Footer />
       </main>
     </>
   );
