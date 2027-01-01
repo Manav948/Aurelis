@@ -54,7 +54,7 @@ export default function Testimonial() {
   useGSAPContext(() => {
     if (prefersReducedMotion) {
       gsap.set(
-        '.testimonial-word, .testimonial-mark, .testimonial-meta, .testimonial-star, .journal-word, .journal-card-media, .journal-card-copy, .journal-reveal',
+        '.testimonial-word, .testimonial-mark, .journal-word, .journal-card-media, .journal-card-copy, .journal-reveal',
         {
           opacity: 1,
           scale: 1,
@@ -111,34 +111,6 @@ export default function Testimonial() {
         },
       }
     );
-
-    // Attribution fade & scale-in + sequential star illumination
-    const metaTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.testimonial-meta',
-        start: 'top 90%',
-        once: true,
-      },
-    });
-
-    metaTl
-      .fromTo(
-        '.testimonial-meta',
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
-      )
-      .fromTo(
-        '.testimonial-star',
-        { opacity: 0.2, scale: 0.5 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.35,
-          stagger: 0.07,
-          ease: 'back.out(2)',
-        },
-        '-=0.25'
-      );
 
     // Journal heading word-by-word masked reveal
     gsap.fromTo(

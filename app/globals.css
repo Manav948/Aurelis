@@ -126,3 +126,12 @@
   backface-visibility: hidden;
   transform-style: preserve-3d;
 }
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
