@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
 import PreOrder from '../PreOrder'
 import { useGSAPContext } from '@/hooks/useGSAPContext';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
